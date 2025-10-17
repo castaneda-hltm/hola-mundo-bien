@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Práctica HTML y CSS</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+<style>
+/* --- Variables y colores básicos --- */
+:root {
+  --color-principal: #2b6cb0;
+  --color-secundario: #f6ad55;
+  --color-fondo: #f0f0f0;
+  --color-resaltado: #ffd700;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  background: var(--color-fondo);
+}
+
+/* --- Herencia, Cascada y Especificidad --- */
+body, p, h1, h2, h3 {
+  color: #333;
+}
+
+/* --- Header y Footer --- */
+header, footer {
+  background: var(--color-principal);
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* --- Display y Flexbox en el menú --- */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: var(--color-secundario);
+  padding: 10px;
+}
+
+/* --- Selectores avanzados y pseudoclases --- */
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+nav a:hover {
+  color: var(--color-principal);
+  background: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* --- Pseudoelementos --- */
+h2::before {
+  content: "★ ";
+  color: var(--color-secundario);
+}
+
+/* --- Metodología BEM sencilla aplicada a secciones --- */
+.section--tema {
+  background: linear-gradient(to right, #3c97ff, #ADD8E6);
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  position: relative;
+}
+
+/* --- Posición relativa y absoluta --- */
+.section--tema img {
+  position: relative;
+}
+.section--tema span.destacado {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  background: var(--color-resaltado);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+/* --- Posición fixed y sticky --- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* --- Transiciones --- */
+button, nav a {
+  transition: all 0.3s ease;
+}
+
+/* --- Desbordamiento (overflow) --- */
+.section--tema ul {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* --- Control de flujo del texto --- */
+p {
+  text-align: justify;
+  word-spacing: normal; /* espaciado normal entre palabras */
+  text-wrap: wrap; /* permite que el texto se ajuste de forma natural */
+  line-height: 1.5; /* mejora la lectura */
+}
+
+/* --- Object fit y position --- */
+img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+/* --- Contorno (outline) --- */
+input:focus, textarea:focus {
+  outline: 2px solid var(--color-principal);
+}
+
+/* --- Modal simple --- */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 80%;
+  max-width: 300px;
+}
+.modal button {
+  background: var(--color-principal);
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* --- Tabla con display grid --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+thead, tbody, tr {
+  display: contents;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 8px;
+  text-align: center;
+}
+
+/* --- Flexbox Layout simple --- */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* --- Responsive Design: Media Query --- */
+@media (max-width: 600px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  img {
+    width: 100%;
+  }
+  section {
+    font-size: 14px;
+  }
+}
+
+/* --- Grid responsive (Holy Grail simplificado) --- */
+.contenedor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+}
+.caja-grid {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+/* --- Emmet material reusado (botón sencillo con clase reutilizable) --- */
+.btn {
+  background: var(--color-principal);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+.btn:hover {
+  background: var(--color-secundario);
+}
+img {
+  filter: brightness(0.95) saturate(1.1);
+  transition: 0.3s;
+}
+
+img:hover {
+  filter: brightness(1.1) contrast(1.2);
+}
+
+section {
+  backdrop-filter: blur(6px);
+}
+section:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+h2 {
+  font-size: clamp(1.2rem, 2vw, 2rem);
+}
+main {
+  width: calc(100% - 40px);
+}
+p::first-letter {
+  initial-letter: 2;
+  color: var(--color-principal);
+  font-weight: bold;
+}
+table {
+  width: fit-content;
+  margin: auto;
+}
+footer {
+  background: color-mix(in srgb, var(--color-principal) 70%, var(--color-secundario));
+}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>SALUD Y BIENESTAR</h1>
+</header>
+
+<nav>
+  <a href="#salud-mental">Salud mental</a>
+  <a href="#ejercicio">Ejercicio físico</a>
+  <a href="#alimentacion">Alimentación</a>
+  <a href="#sueño">Sueño y descanso</a>
+  <a href="#prevencion">Adicciones</a>
+  <a href="#habitos">Hábitos</a>
+  <a href="#form">Formulario</a>
+</nav>
+
+<main>
+  <h2>Introducción</h2>
+  <p>Salud y bienestar se refieren al completo estado de bienestar físico, mental y social,no solo a la 	ausencia de enfermedad. El objetivo es lograr un equilibrio integral en la vida, que abarca aspectos como la 	nutrición, el ejercicio, la salud mental, la seguridad y un ambiente saludable, todo ello con el fin de optimizar el estilo de vida y promover el desarrollo sostenible de las sociedades. </p>
+
+  <section id="salud-mental" class="section--tema">
+    <span class="destacado">Nuevo</span>
+    <h2>1. Salud mental en los jóvenes</h2>
+	<h3>La salud mental es uno de los temas más importantes hoy en día porque muchos adolescentes y jóvenes enfrentan retos emocionales debido a la escuela, el trabajo, la presión social y el uso excesivo de redes sociales.</h3>
+    <h3>Problemas frecuentes</h3>
+
+    <ul>
+      <li>Ansiedad: nerviosismo constante, miedo al futuro, presión por el estudio o el trabajo.</li>
+                <li>Depresión: tristeza prolongada, falta de motivación, aislamiento social.</li>
+                <li>Estrés académico y social: presión por sacar buenas calificaciones, entrar a la universidad o encajar en un grupo.</li>
+	<li>Autoestima: comparaciones con otros en redes sociales que generan inseguridad.</li>
+    </ul>
+        
+	<h2>Consejos para cuidar la salud mental</h2>
+
+            <ul>
+                <li>Dormir al menos 7-8 horas diarias.</li>
+                <li>Hablar con alguien de confianza sobre los problemas.</li>
+                <li>Practicar actividades como escribir, dibujar, leer o escuchar 			música relajante.</li>
+	<li>Evitar la sobreexposición a redes sociales.</li>
+            </ul>
+
+    <img src="https://img.freepik.com/vector-gratis/ilustracion-dibujos-animados-cerebro-dibujado-mano_52683-126692.jpg" alt="Mente feliz">
+  </section>
+
+  <section id="ejercicio" class="section--tema">
+    	<h2>2. Ejercicio y actividad física</h2>
+	<h3>El cuerpo joven necesita movimiento para desarrollarse y mantenerse fuerte.</h3>
+	<h3>Beneficios del ejercicio en jóvenes:</h3>
+             <ul>
+                <li>Aumenta la energía y mejora la concentración.</li>
+                <li>Disminuye el estrés y la ansiedad.</li>
+                <li>Favorece un peso saludable.</li>
+		<li>Mejora el sueño.</li>
+                <li>Fortalece huesos, músculos y el sistema inmune.</li>
+            </ul>
+   
+	<h3>Opciones fáciles de ejercicio:</h3>
+             <ul>
+                <li>Caminar o andar en bicicleta.</li>
+                <li>Hacer deportes en equipo (fútbol, básquetbol, voleibol).</li>
+                <li>Bailar o hacer rutinas de TikTok/YouTube.</li>
+		<li>Gimnasio o calistenia.</li>
+                <li>Yoga y meditación para relajar la mente.</li>
+            </ul>
+    <img src="https://unadmsaludable.unadmexico.mx/img/haf_fig_01.png" alt="Ejercicio">
+  </section>
+
+  <section id="alimentacion" class="section--tema">
+   <h2>3. Alimentación balanceada</h2>
+	<h3>La nutrición en la juventud es esencial porque el cuerpo todavía está en crecimiento.</h3>
+	<h3>Errores comunes en jóvenes:</h3>
+	 <ul>
+                <li>Consumir demasiada comida rápida, refrescos y dulces.</li>
+                <li>Saltarse comidas, especialmente el desayuno.</li>
+                <li>No beber suficiente agua.</li>
+            </ul>
+	<h3>Recomendaciones:</h3>
+	 <ul>
+                <li>Comer frutas y verduras diariamente.</li>
+                <li>Incluir proteínas (pollo, pescado, huevo, frijoles, lentejas).</li>
+                <li>Evitar exceso de refrescos y preferir agua natural.</li>	
+		 <li>Reducir azúcares y grasas saturadas.</li>
+                <li>Mantener horarios de comida regulares.</li>
+            </ul>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/12639/12639911.png" alt="Alimentación">
+  </section>
+
+  <section id="sueño" class="section--tema">
+  	<h2>4. Sueño y descanso</h2>
+	<h3>Dormir es vital para el desarrollo físico y mental.</h3>
+	<h3>Problemas comunes:</h3>
+	 <ul>
+                <li>Dormirse muy tarde por uso del celular.</li>
+                <li>Pocas horas de sueño (menos de 6).</li>
+                <li>Insomnio por estrés.</li>
+            </ul>
+	<h3>Consejos para un buen descanso:</h3>
+	 <ul>
+                <li>Evitar pantallas 1 hora antes de dormir.</li>
+                <li>Crear una rutina de sueño (dormir y despertar a la misma hora).</li>
+                <li>Dormir en un lugar oscuro y silencioso.</li>	
+		 <li>No consumir cafeína o bebidas energéticas en exceso.</li>
+         </ul>
+    	
+	
+    	<h2>¿Sabías que...?</h2>
+    	<details>
+        <summary>Importancia del descanso</summary>
+        <p>Un buen descanso mejora la memoria, el estado de ánimo y el rendimiento escolar. Dormir bien también fortalece el sistema inmunológico.</p>
+     <img src="https://conecta.tec.mx/sites/default/files/inline-images/%C2%	BFDuermes-lo-suficiente-Consejos-para-mejorar-tu-descanso-2.webp" 	alt="Ejemplo 1"     width="500" height="auto">
+  </section>
+
+<section id="prevencion">
+	<h2>5. Prevención de adicciones</h2>
+	<h3>En la juventud es común la curiosidad por probar sustancias, pero puede convertirse en un problema.</h3>
+	<h3>Riesgos de alcohol, tabaco y drogas:</h3>
+	 <ul>
+                <li>Daño al cerebro en desarrollo.</li>
+                <li>Dependencia y adicción.</li>
+                <li>Problemas escolares y familiares.</li>
+		<li>Afecta la memoria y concentración.</li>
+            </ul>
+	<h3>Alternativas saludables:</h3>
+	 <ul>
+                <li>Actividades deportivas o artísticas.</li>
+                <li>Pasar tiempo con amigos en ambientes sanos.</li>	
+		 <li>Aprender habilidades nuevas (idiomas, música,programación)
+  	.</li>
+            </ul>
+               <img 	src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgDfrweq3k	Wp78L82z5t5Rq81erRiV8X9cwX2Gu8pSzbDuOY_lGE1RqBZgrJmTNpFtzv86Zfm5l2rHf-	VLzxM0-jzN6ZhYrSqYz-aba5Oqb-	rIadSP0yWU6rTwd2lq6X51UNfF0L7rutFt7/s1600/adicciones22.jpg" alt="Ejemplo 	1"
+	width="500" height="auto" loading="lazy">
+    
+
+
+
+      <h2>Comparación de hábitos saludables</h2>
+    <table>
+      <thead>
+        <tr><th>Hábito</th><th>Saludable</th><th>No saludable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Alimentación</td><td>Frutas, agua</td><td>Refrescos</td></tr>
+        <tr><td>Sueño</td><td>8 horas</td><td>Pocas horas</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="form" class="section--tema">
+    <h2>¿Necesitas ayuda?</h2>
+    <form>
+      <fieldset>
+        <legend>Información de contacto</legend>
+        <label>Nombre:</label>
+        <input type="text"><br><br>
+        <label>Teléfono:</label>
+        <input type="tel"><br><br>
+        <label>Mensaje:</label><br>
+        <textarea rows="4" cols="40"></textarea>
+      </fieldset>
+      <button type="button" class="btn" onclick="abrirModal()">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<!-- Modal simple -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <p>Gracias por tu mensaje 💬</p>
+    <button onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<footer>
+  Castañeda Juárez Ángel Daniel y Rubio Eusebio Karla — 5AM
+</footer>
+
+<script>
+function abrirModal() {
+  document.getElementById('modal').style.display = 'flex';
+}
+function cerrarModal() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+</body>
+</html>
